@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta name="robots" content="NONE,NOARCHIVE">
+  <title>error at /accounts/register/</title>
+  <style type="text/css">
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font:small sans-serif; }
+    body>div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; }
+    h2 { margin-bottom:.8em; }
+    h2 span { font-size:80%; color:#666; font-weight:normal; }
+    h3 { margin:1em 0 .5em 0; }
+    h4 { margin:0 0 .5em 0; font-weight: normal; }
+    code, pre { font-size: 100%; white-space: pre-wrap; }
+    table { border:1px solid #ccc; border-collapse: collapse; width:100%; background:white; }
+    tbody td, tbody th { vertical-align:top; padding:2px 3px; }
+    thead th { padding:1px 6px 1px 3px; background:#fefefe; text-align:left; font-weight:normal; font-size:11px; border:1px solid #ddd; }
+    tbody th { width:12em; text-align:right; color:#666; padding-right:.5em; }
+    table.vars { margin:5px 0 2px 40px; }
+    table.vars td, table.req td { font-family:monospace; }
+    table td.code { width:100%; }
+    table td.code pre { overflow:hidden; }
+    table.source th { color:#666; }
+    table.source td { font-family:monospace; white-space:pre; border-bottom:1px solid #eee; }
+    ul.traceback { list-style-type:none; color: #222; }
+    ul.traceback li.frame { padding-bottom:1em; color:#666; }
+    ul.traceback li.user { background-color:#e0e0e0; color:#000 }
+    div.context { padding:10px 0; overflow:hidden; }
+    div.context ol { padding-left:30px; margin:0 10px; list-style-position: inside; }
+    div.context ol li { font-family:monospace; white-space:pre; color:#777; cursor:pointer; }
+    div.context ol li pre { display:inline; }
+    div.context ol.context-line li { color:#505050; background-color:#dfdfdf; }
+    div.context ol.context-line li span { position:absolute; right:32px; }
+    .user div.context ol.context-line li { background-color:#bbb; color:#000; }
+    .user div.context ol li { color:#666; }
+    div.commands { margin-left: 40px; }
+    div.commands a { color:#555; text-decoration:none; }
+    .user div.commands a { color: black; }
+    #summary { background: #ffc; }
+    #summary h2 { font-weight: normal; color: #666; }
+    #explanation { background:#eee; }
+    #template, #template-not-exist { background:#f6f6f6; }
+    #template-not-exist ul { margin: 0 0 0 20px; }
+    #unicode-hint { background:#eee; }
+    #traceback { background:#eee; }
+    #requestinfo { background:#f6f6f6; padding-left:120px; }
+    #summary table { border:none; background:transparent; }
+    #requestinfo h2, #requestinfo h3 { position:relative; margin-left:-100px; }
+    #requestinfo h3 { margin-bottom:-1em; }
+    .error { background: #ffc; }
+    .specific { color:#cc3300; font-weight:bold; }
+    h2 span.commands { font-size:.7em;}
+    span.commands a:link {color:#5E5694;}
+    pre.exception_value { font-family: sans-serif; color: #666; font-size: 1.5em; margin: 10px 0 10px 0; }
+  </style>
+  
+  <script type="text/javascript">
+  //<!--
+    function getElementsByClassName(oElm, strTagName, strClassName){
+        // Written by Jonathan Snook, http://www.snook.ca/jon; Add-ons by Robert Nyman, http://www.robertnyman.com
+        var arrElements = (strTagName == "*" && document.all)? document.all :
+        oElm.getElementsByTagName(strTagName);
+        var arrReturnElements = new Array();
+        strClassName = strClassName.replace(/\-/g, "\-");
+        var oRegExp = new RegExp("(^|\s)" + strClassName + "(\s|$)");
+        var oElement;
+        for(var i=0; i<arrElements.length; i++){
+            oElement = arrElements[i];
+            if(oRegExp.test(oElement.className)){
+                arrReturnElements.push(oElement);
+            }
+        }
+        return (arrReturnElements)
+    }
+    function hideAll(elems) {
+      for (var e = 0; e < elems.length; e++) {
+        elems[e].style.display = 'none';
+      }
+    }
+    window.onload = function() {
+      hideAll(getElementsByClassName(document, 'table', 'vars'));
+      hideAll(getElementsByClassName(document, 'ol', 'pre-context'));
+      hideAll(getElementsByClassName(document, 'ol', 'post-context'));
+      hideAll(getElementsByClassName(document, 'div', 'pastebin'));
+    }
+    function toggle() {
+      for (var i = 0; i < arguments.length; i++) {
+        var e = document.getElementById(arguments[i]);
+        if (e) {
+          e.style.display = e.style.display == 'none' ? 'block' : 'none';
+        }
+      }
+      return false;
+    }
+    function varToggle(link, id) {
+      toggle('v' + id);
+      var s = link.getElementsByTagName('span')[0];
+      var uarr = String.fromCharCode(0x25b6);
+      var darr = String.fromCharCode(0x25bc);
+      s.innerHTML = s.innerHTML == uarr ? darr : uarr;
+      return false;
+    }
+    function switchPastebinFriendly(link) {
+      s1 = "Switch to copy-and-paste view";
+      s2 = "Switch back to interactive view";
+      link.innerHTML = link.innerHTML == s1 ? s2 : s1;
+      toggle('browserTraceback', 'pastebinTraceback');
+      return false;
+    }
+    //-->
+  </script>
+  
+</head>
+<body>
+<div id="summary">
+  <h1>error at /accounts/register/</h1>
+  <pre class="exception_value">[Errno 111] Connection refused</pre>
+  <table class="meta">
+
+    <tbody><tr>
+      <th>Request Method:</th>
+      <td>POST</td>
+    </tr>
+    <tr>
+      <th>Request URL:</th>
+      <td>http://dora.hsin.hr/accounts/register/</td>
+    </tr>
+
+    <tr>
+      <th>Django Version:</th>
+      <td>1.6.11</td>
+    </tr>
+
+    <tr>
+      <th>Exception Type:</th>
+      <td>error</td>
+    </tr>
+
+
+    <tr>
+      <th>Exception Value:</th>
+      <td><pre>[Errno 111] Connection refused</pre></td>
+    </tr>
+
+
+    <tr>
+      <th>Exception Location:</th>
+      <td>/usr/lib/python2.7/socket.py in create_connection, line 571</td>
+    </tr>
+
+    <tr>
+      <th>Python Executable:</th>
+      <td>/usr/bin/python</td>
+    </tr>
+    <tr>
+      <th>Python Version:</th>
+      <td>2.7.9</td>
+    </tr>
+    <tr>
+      <th>Python Path:</th>
+      <td><pre>['/usr/local/lib/python2.7/dist-packages/django_forum-r53-py2.7.egg',
+ '/usr/lib/python2.7/dist-packages',
+ '/usr/local/lib/python2.7/dist-packages/django_evolution-0.7.6-py2.7.egg',
+ '/usr/lib/python2.7',
+ '/usr/lib/python2.7/plat-x86_64-linux-gnu',
+ '/usr/lib/python2.7/lib-tk',
+ '/usr/lib/python2.7/lib-old',
+ '/usr/lib/python2.7/lib-dynload',
+ '/usr/local/lib/python2.7/dist-packages',
+ '/usr/lib/python2.7/dist-packages/PILcompat',
+ '/home/satja/dora']</pre></td>
+    </tr>
+    <tr>
+      <th>Server time:</th>
+      <td>Pon, 31 Kol. 2026 17:41:03 +0200</td>
+    </tr>
+  </tbody></table>
+</div>
+
+
+
+
+<div id="traceback">
+  <h2>Traceback <span class="commands"><a href="#" onclick="return switchPastebinFriendly(this);">Switch to copy-and-paste view</a></span></h2>
+  
+  <div id="browserTraceback">
+    <ul class="traceback">
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/core/handlers/base.py</code> in <code>get_response</code>
+
+          
+            <div class="context" id="c140634590792664">
+              
+                <ol start="105" class="pre-context" id="pre140634590792664" style="display: none;"><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    response = middleware_method(request, callback, callback_args, callback_kwargs)</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    if response:</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                        break</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre></pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>            if response is None:</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                wrapped_callback = self.make_view_atomic(callback)</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                try:</pre></li></ol>
+              
+              <ol start="112" class="context-line"><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    response = wrapped_callback(request, *callback_args, **callback_kwargs)</pre> <span>...</span></li></ol>
+              
+                <ol start="113" class="post-context" id="post140634590792664" style="display: none;"><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                except Exception as e:</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    # If the view raised an exception, run it through exception</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    # middleware, and if the exception middleware returns a</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    # response, use that. Otherwise, reraise the exception.</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                    for middleware_method in self._exception_middleware:</pre></li><li onclick="toggle('pre140634590792664', 'post140634590792664')"><pre>                        response = middleware_method(request, e)</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590792664')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590792664" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>e</td>
+                    <td class="code"><pre>error(111, 'Connection refused')</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>callback_args</td>
+                    <td class="code"><pre>()</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>resolver_match</td>
+                    <td class="code"><pre>ResolverMatch(func=&lt;function RegistrationView at 0x7fe80b7310c8&gt;, args=(), kwargs={}, url_name='registration_register', app_name='None', namespace='')</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>middleware_method</td>
+                    <td class="code"><pre>&lt;bound method CsrfViewMiddleware.process_view of &lt;django.middleware.csrf.CsrfViewMiddleware object at 0x7fe811459ed0&gt;&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;django.core.handlers.wsgi.WSGIHandler object at 0x7fe820066cd0&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>callback</td>
+                    <td class="code"><pre>&lt;function RegistrationView at 0x7fe80b7310c8&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>wrapped_callback</td>
+                    <td class="code"><pre>&lt;function RegistrationView at 0x7fe80b7310c8&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>resolver</td>
+                    <td class="code"><pre>&lt;RegexURLResolver 'urls' (None:None) ^/&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>callback_kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>response</td>
+                    <td class="code"><pre>None</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>urlconf</td>
+                    <td class="code"><pre>'urls'</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/views/generic/base.py</code> in <code>view</code>
+
+          
+            <div class="context" id="c140634590791728">
+              
+                <ol start="62" class="pre-context" id="pre140634590791728" style="display: none;"><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>        def view(request, *args, **kwargs):</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            self = cls(**initkwargs)</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            if hasattr(self, 'get') and not hasattr(self, 'head'):</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>                self.head = self.get</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            self.request = request</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            self.args = args</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            self.kwargs = kwargs</pre></li></ol>
+              
+              <ol start="69" class="context-line"><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>            return self.dispatch(request, *args, **kwargs)</pre> <span>...</span></li></ol>
+              
+                <ol start="70" class="post-context" id="post140634590791728" style="display: none;"><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre></pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>        # take name and docstring from class</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>        update_wrapper(view, cls, updated=())</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre></pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>        # and possible attributes set by decorators</pre></li><li onclick="toggle('pre140634590791728', 'post140634590791728')"><pre>        # like csrf_exempt from dispatch</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590791728')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590791728" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>initkwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>args</td>
+                    <td class="code"><pre>()</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>cls</td>
+                    <td class="code"><pre>&lt;class 'registration.backends.default.views.RegistrationView'&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/views.py</code> in <code>dispatch</code>
+
+          
+            <div class="context" id="c140634590793240">
+              
+                <ol start="72" class="pre-context" id="pre140634590793240" style="display: none;"><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        """</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        Check that user signup is allowed before even bothering to</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        dispatch or do other processing.</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        </pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        """</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        if not self.registration_allowed(request):</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>            return redirect(self.disallowed_url)</pre></li></ol>
+              
+              <ol start="79" class="context-line"><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        return super(RegistrationView, self).dispatch(request, *args, **kwargs)</pre> <span>...</span></li></ol>
+              
+                <ol start="80" class="post-context" id="post140634590793240" style="display: none;"><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre></pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>    def form_valid(self, request, form):</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        new_user = self.register(request, **form.cleaned_data)</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        success_url = self.get_success_url(request, new_user)</pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        </pre></li><li onclick="toggle('pre140634590793240', 'post140634590793240')"><pre>        # success_url may be a simple string, or a tuple providing the</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590793240')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590793240" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>args</td>
+                    <td class="code"><pre>()</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/views/generic/base.py</code> in <code>dispatch</code>
+
+          
+            <div class="context" id="c140634590791224">
+              
+                <ol start="80" class="pre-context" id="pre140634590791224" style="display: none;"><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        # Try to dispatch to the right method; if a method doesn't exist,</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        # defer to the error handler. Also defer to the error handler if the</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        # request method isn't on the approved list.</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        if request.method.lower() in self.http_method_names:</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>            handler = getattr(self, request.method.lower(), self.http_method_not_allowed)</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        else:</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>            handler = self.http_method_not_allowed</pre></li></ol>
+              
+              <ol start="87" class="context-line"><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        return handler(request, *args, **kwargs)</pre> <span>...</span></li></ol>
+              
+                <ol start="88" class="post-context" id="post140634590791224" style="display: none;"><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre></pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>    def http_method_not_allowed(self, request, *args, **kwargs):</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>        logger.warning('Method Not Allowed (%s): %s', request.method, request.path,</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>            extra={</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>                'status_code': 405,</pre></li><li onclick="toggle('pre140634590791224', 'post140634590791224')"><pre>                'request': self.request</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590791224')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590791224" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>handler</td>
+                    <td class="code"><pre>&lt;bound method RegistrationView.post of &lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>args</td>
+                    <td class="code"><pre>()</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/views.py</code> in <code>post</code>
+
+          
+            <div class="context" id="c140634590791944">
+              
+                <ol start="28" class="pre-context" id="pre140634590791944" style="display: none;"><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>    def post(self, request, *args, **kwargs):</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        # Pass request to get_form_class and get_form for per-request</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        # form control.</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        form_class = self.get_form_class(request)</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        form = self.get_form(form_class)</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        if form.is_valid():</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>            # Pass request to form_valid.</pre></li></ol>
+              
+              <ol start="35" class="context-line"><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>            return self.form_valid(request, form)</pre> <span>...</span></li></ol>
+              
+                <ol start="36" class="post-context" id="post140634590791944" style="display: none;"><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        else:</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>            return self.form_invalid(form)</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre></pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>    def get_form_class(self, request=None):</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre>        return super(_RequestPassingFormView, self).get_form_class()</pre></li><li onclick="toggle('pre140634590791944', 'post140634590791944')"><pre></pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590791944')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590791944" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>form</td>
+                    <td class="code"><pre>&lt;registration.forms.RegistrationForm object at 0x7fe80b5e5690&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>args</td>
+                    <td class="code"><pre>()</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>form_class</td>
+                    <td class="code"><pre>&lt;class 'registration.forms.RegistrationForm'&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/views.py</code> in <code>form_valid</code>
+
+          
+            <div class="context" id="c140634590791368">
+              
+                <ol start="75" class="pre-context" id="pre140634590791368" style="display: none;"><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        </pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        """</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        if not self.registration_allowed(request):</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>            return redirect(self.disallowed_url)</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        return super(RegistrationView, self).dispatch(request, *args, **kwargs)</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre></pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>    def form_valid(self, request, form):</pre></li></ol>
+              
+              <ol start="82" class="context-line"><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        new_user = self.register(request, **form.cleaned_data)</pre> <span>...</span></li></ol>
+              
+                <ol start="83" class="post-context" id="post140634590791368" style="display: none;"><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        success_url = self.get_success_url(request, new_user)</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        </pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        # success_url may be a simple string, or a tuple providing the</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        # full argument set for redirect(). Attempting to unpack it</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        # tells us which one it is.</pre></li><li onclick="toggle('pre140634590791368', 'post140634590791368')"><pre>        try:</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590791368')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590791368" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>form</td>
+                    <td class="code"><pre>&lt;registration.forms.RegistrationForm object at 0x7fe80b5e5690&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/backends/default/views.py</code> in <code>register</code>
+
+          
+            <div class="context" id="c140634590956504">
+              
+                <ol start="73" class="pre-context" id="pre140634590956504" style="display: none;"><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        """</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        username, email, password = cleaned_data['username'], cleaned_data['email'], cleaned_data['password1']</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        if Site._meta.installed:</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>            site = Site.objects.get_current()</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        else:</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>            site = RequestSite(request)</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        new_user = RegistrationProfile.objects.create_inactive_user(username, email,</pre></li></ol>
+              
+              <ol start="80" class="context-line"><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>                                                                    password, site)</pre> <span>...</span></li></ol>
+              
+                <ol start="81" class="post-context" id="post140634590956504" style="display: none;"><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        signals.user_registered.send(sender=self.__class__,</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>                                     user=new_user,</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>                                     request=request)</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>        return new_user</pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre></pre></li><li onclick="toggle('pre140634590956504', 'post140634590956504')"><pre>    def registration_allowed(self, request):</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590956504')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590956504" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>username</td>
+                    <td class="code"><pre>u'inkrettest1'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>cleaned_data</td>
+                    <td class="code"><pre>{'email': u'leonard.inkret@gmail.com',
+ 'password1': u'helloworld',
+ 'password2': u'helloworld',
+ 'username': u'inkrettest1'}</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.backends.default.views.RegistrationView object at 0x7fe80b5e5110&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>request</td>
+                    <td class="code"><pre>"&lt;WSGIRequest\npath:/accounts/register/,\nGET:&lt;QueryDict: {}&gt;,\nPOST:&lt;QueryDict: {u'username': [u'inkrettest1'], u'password1': [u'helloworld'], u'csrfmiddlewaretoken': [u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'], u'email': [u'leonard.inkret@gmail.com'], u'password2': [u'helloworld']}&gt;,\nCOOKIES:{'_ga': 'GA1.2.1907668700.1787859458',\n '_gat': '1',\n '_gid': 'GA1.2.550944928.1788190838',\n 'csrftoken': 'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'},\nMETA:{'CONTENT_LENGTH': '148',\n 'CONTENT_TYPE': 'application/x-www-form-urlencoded',\n 'CONTEXT_DOCUMENT_ROOT': '/home/satja/dora',\n 'CONTEXT_PREFIX': '',\n u'CSRF_COOKIE': u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L',\n 'DOCUMENT_ROOT': '/home/satja/dora',\n 'GATEWAY_INTERFACE': 'CGI/1.1',\n 'HTTP_ACCEPT': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n 'HTTP_ACCEPT_ENCODING': 'gzip, deflate, br, zstd',\n 'HTTP_ACCEPT_LANGUAGE': 'en-US,en;q=0.9',\n 'HTTP_CONNECTION': 'close',\n 'HTTP_COOKIE': 'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1',\n 'HTTP_HOST': 'dora.hsin.hr',\n 'HTTP_ORIGIN': 'https://dora.hsin.hr',\n 'HTTP_PRIORITY': 'u=0, i',\n 'HTTP_REFERER': 'https://dora.hsin.hr/accounts/register/',\n 'HTTP_SEC_FETCH_DEST': 'document',\n 'HTTP_SEC_FETCH_MODE': 'navigate',\n 'HTTP_SEC_FETCH_SITE': 'same-origin',\n 'HTTP_SEC_FETCH_USER': '?1',\n 'HTTP_UPGRADE_INSECURE_REQUESTS': '1',\n 'HTTP_USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0',\n 'HTTP_X_FORWARDED_FOR': '195.29.28.159',\n 'HTTP_X_FORWARDED_HTTPS': 'on',\n 'HTTP_X_FORWARDED_PORT': '443',\n 'HTTP_X_FORWARDED_PROTO': 'https',\n 'HTTP_X_REAL_IP': '195.29.28.159',\n 'PATH_INFO': u'/accounts/register/',\n 'PATH_TRANSLATED': '/home/satja/dora/handler.wsgi/accounts/register/',\n 'QUERY_STRING': '',\n 'REMOTE_ADDR': '172.24.0.10',\n 'REMOTE_PORT': '39314',\n 'REQUEST_METHOD': 'POST',\n 'REQUEST_SCHEME': 'http',\n 'REQUEST_URI': '/accounts/register/',\n 'SCRIPT_FILENAME': '/home/satja/dora/handler.wsgi',\n 'SCRIPT_NAME': u'',\n 'SERVER_ADDR': '172.20.0.140',\n 'SERVER_ADMIN': 'webmaster@hsin.hr',\n 'SERVER_NAME': 'dora.hsin.hr',\n 'SERVER_PORT': '80',\n 'SERVER_PROTOCOL': 'HTTP/1.0',\n 'SERVER_SIGNATURE': '&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\\n',\n 'SERVER_SOFTWARE': 'Apache/2.4.10 (Debian)',\n 'apache.version': (2, 4, 10),\n 'mod_wsgi.application_group': 'dora.hsin.hr|',\n 'mod_wsgi.callable_object': 'application',\n 'mod_wsgi.enable_sendfile': '0',\n 'mod_wsgi.handler_script': '',\n 'mod_wsgi.input_chunked': '0',\n 'mod_wsgi.listener_host': '',\n 'mod_wsgi.listener_port': '80',\n 'mod_wsgi.process_group': '',\n 'mod_wsgi.request_handler': 'wsgi-script',\n 'mod_wsgi.request_start': '1788190863407110',\n 'mod_wsgi.script_reloading': '1',\n 'mod_wsgi.script_start': '1788190863407281',\n 'mod_wsgi.version': (4, 3, 0),\n 'wsgi.errors': &lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;,\n 'wsgi.file_wrapper': &lt;type 'mod_wsgi.FileWrapper'&gt;,\n 'wsgi.input': &lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;,\n 'wsgi.multiprocess': True,\n 'wsgi.multithread': True,\n 'wsgi.run_once': False,\n 'wsgi.url_scheme': 'http',\n 'wsgi.version': (1, 0)}&gt;"</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>site</td>
+                    <td class="code"><pre>&lt;Site: dora.hsin.hr&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>password</td>
+                    <td class="code"><pre>u'helloworld'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>email</td>
+                    <td class="code"><pre>u'leonard.inkret@gmail.com'</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/db/transaction.py</code> in <code>inner</code>
+
+          
+            <div class="context" id="c140634590954056">
+              
+                <ol start="424" class="pre-context" id="pre140634590954056" style="display: none;"><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>    def __exit__(self, exc_type, exc_value, traceback):</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>        self.exiting(exc_type, self.using)</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre></pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>    def __call__(self, func):</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>        @wraps(func)</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>        def inner(*args, **kwargs):</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>            with self:</pre></li></ol>
+              
+              <ol start="431" class="context-line"><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>                return func(*args, **kwargs)</pre> <span>...</span></li></ol>
+              
+                <ol start="432" class="post-context" id="post140634590954056" style="display: none;"><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>        return inner</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre></pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>def _transaction_func(entering, exiting, using):</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>    """</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>    Takes 3 things, an entering function (what to do to start this block of</pre></li><li onclick="toggle('pre140634590954056', 'post140634590954056')"><pre>    transaction management), an exiting function (what to do to end it, on both</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590954056')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590954056" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;django.db.transaction.Transaction object at 0x7fe8104f0b10&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>args</td>
+                    <td class="code"><pre>(&lt;registration.models.RegistrationManager object at 0x7fe810031950&gt;,
+ u'inkrettest1',
+ u'leonard.inkret@gmail.com',
+ u'helloworld',
+ &lt;Site: dora.hsin.hr&gt;)</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>func</td>
+                    <td class="code"><pre>&lt;function create_inactive_user at 0x7fe81057b398&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>kwargs</td>
+                    <td class="code"><pre>{}</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/models.py</code> in <code>create_inactive_user</code>
+
+          
+            <div class="context" id="c140634590956864">
+              
+                <ol start="84" class="pre-context" id="pre140634590956864" style="display: none;"><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        new_user = User.objects.create_user(username, email, password)</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        new_user.is_active = False</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        new_user.save()</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre></pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        registration_profile = self.create_profile(new_user)</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre></pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        if send_email:</pre></li></ol>
+              
+              <ol start="91" class="context-line"><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>            registration_profile.send_activation_email(site)</pre> <span>...</span></li></ol>
+              
+                <ol start="92" class="post-context" id="post140634590956864" style="display: none;"><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre></pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        return new_user</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>    create_inactive_user = transaction.commit_on_success(create_inactive_user)</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre></pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>    def create_profile(self, user):</pre></li><li onclick="toggle('pre140634590956864', 'post140634590956864')"><pre>        """</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590956864')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590956864" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>username</td>
+                    <td class="code"><pre>u'inkrettest1'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>new_user</td>
+                    <td class="code"><pre>&lt;User: inkrettest1&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>registration_profile</td>
+                    <td class="code"><pre>&lt;RegistrationProfile: Registration information for inkrettest1&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;registration.models.RegistrationManager object at 0x7fe810031950&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>site</td>
+                    <td class="code"><pre>&lt;Site: dora.hsin.hr&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>send_email</td>
+                    <td class="code"><pre>True</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>password</td>
+                    <td class="code"><pre>u'helloworld'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>email</td>
+                    <td class="code"><pre>u'leonard.inkret@gmail.com'</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/local/lib/python2.7/dist-packages/registration/models.py</code> in <code>send_activation_email</code>
+
+          
+            <div class="context" id="c140634590956288">
+              
+                <ol start="263" class="pre-context" id="pre140634590956288" style="display: none;"><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>                                   ctx_dict)</pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        # Email subject *must not* contain newlines</pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        subject = ''.join(subject.splitlines())</pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        </pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        message = render_to_string('registration/activation_email.txt',</pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>                                   ctx_dict)</pre></li><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        </pre></li></ol>
+              
+              <ol start="270" class="context-line"><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>        self.user.email_user(subject, message, settings.DEFAULT_FROM_EMAIL)</pre> <span>...</span></li></ol>
+              
+                <ol start="271" class="post-context" id="post140634590956288" style="display: none;"><li onclick="toggle('pre140634590956288', 'post140634590956288')"><pre>    </pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590956288')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590956288" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;RegistrationProfile: Registration information for inkrettest1&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>subject</td>
+                    <td class="code"><pre>u'[Dora] Aktiviraj svoj korisni\u010dki ra\u010dun'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>message</td>
+                    <td class="code"><pre>u'Hvala ti na registraciji!\n\nZa aktivaciju svojega korisni\u010dkog ra\u010duna klikni na sljede\u0107u poveznicu:\n\nhttp://dora.hsin.hr/accounts/activate/d4611d3a753ec970f4c9d1a460481424a66cbe06/\n\n\u017delimo ti dobru zabavu!\n'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>ctx_dict</td>
+                    <td class="code"><pre>{'activation_key': 'd4611d3a753ec970f4c9d1a460481424a66cbe06',
+ 'expiration_days': 7,
+ 'site': &lt;Site: dora.hsin.hr&gt;}</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>site</td>
+                    <td class="code"><pre>&lt;Site: dora.hsin.hr&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/contrib/auth/models.py</code> in <code>email_user</code>
+
+          
+            <div class="context" id="c140634590956144">
+              
+                <ol start="406" class="pre-context" id="pre140634590956144" style="display: none;"><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        "Returns the short name for the user."</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        return self.first_name</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre></pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>    def email_user(self, subject, message, from_email=None):</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        """</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        Sends an email to this User.</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        """</pre></li></ol>
+              
+              <ol start="413" class="context-line"><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        send_mail(subject, message, from_email, [self.email])</pre> <span>...</span></li></ol>
+              
+                <ol start="414" class="post-context" id="post140634590956144" style="display: none;"><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre></pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>    def get_profile(self):</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        """</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        Returns site-specific profile for this user. Raises</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        SiteProfileNotAvailable if this site does not allow profiles.</pre></li><li onclick="toggle('pre140634590956144', 'post140634590956144')"><pre>        """</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590956144')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590956144" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>message</td>
+                    <td class="code"><pre>u'Hvala ti na registraciji!\n\nZa aktivaciju svojega korisni\u010dkog ra\u010duna klikni na sljede\u0107u poveznicu:\n\nhttp://dora.hsin.hr/accounts/activate/d4611d3a753ec970f4c9d1a460481424a66cbe06/\n\n\u017delimo ti dobru zabavu!\n'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>from_email</td>
+                    <td class="code"><pre>'dora@hsin.hr'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;User: inkrettest1&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>subject</td>
+                    <td class="code"><pre>u'[Dora] Aktiviraj svoj korisni\u010dki ra\u010dun'</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/core/mail/__init__.py</code> in <code>send_mail</code>
+
+          
+            <div class="context" id="c140634590955352">
+              
+                <ol start="43" class="pre-context" id="pre140634590955352" style="display: none;"><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    Note: The API for this method is frozen. New code wanting to extend the</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    functionality should use the EmailMessage class directly.</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    """</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    connection = connection or get_connection(username=auth_user,</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>                                    password=auth_password,</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>                                    fail_silently=fail_silently)</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    return EmailMessage(subject, message, from_email, recipient_list,</pre></li></ol>
+              
+              <ol start="50" class="context-line"><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>                        connection=connection).send()</pre> <span>...</span></li></ol>
+              
+                <ol start="51" class="post-context" id="post140634590955352" style="display: none;"><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre></pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre></pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>def send_mass_mail(datatuple, fail_silently=False, auth_user=None,</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>                   auth_password=None, connection=None):</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    """</pre></li><li onclick="toggle('pre140634590955352', 'post140634590955352')"><pre>    Given a datatuple of (subject, message, from_email, recipient_list), sends</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634590955352')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634590955352" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>fail_silently</td>
+                    <td class="code"><pre>False</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>recipient_list</td>
+                    <td class="code"><pre>[u'leonard.inkret@gmail.com']</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>from_email</td>
+                    <td class="code"><pre>'dora@hsin.hr'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>connection</td>
+                    <td class="code"><pre>&lt;django.core.mail.backends.smtp.EmailBackend object at 0x7fe80b318050&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>auth_user</td>
+                    <td class="code"><pre>None</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>message</td>
+                    <td class="code"><pre>u'Hvala ti na registraciji!\n\nZa aktivaciju svojega korisni\u010dkog ra\u010duna klikni na sljede\u0107u poveznicu:\n\nhttp://dora.hsin.hr/accounts/activate/d4611d3a753ec970f4c9d1a460481424a66cbe06/\n\n\u017delimo ti dobru zabavu!\n'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>auth_password</td>
+                    <td class="code"><pre>None</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>subject</td>
+                    <td class="code"><pre>u'[Dora] Aktiviraj svoj korisni\u010dki ra\u010dun'</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/core/mail/message.py</code> in <code>send</code>
+
+          
+            <div class="context" id="c140634596046968">
+              
+                <ol start="269" class="pre-context" id="pre140634596046968" style="display: none;"><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre></pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>    def send(self, fail_silently=False):</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        """Sends the email message."""</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        if not self.recipients():</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>            # Don't bother creating the network connection if there's nobody to</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>            # send to.</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>            return 0</pre></li></ol>
+              
+              <ol start="276" class="context-line"><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        return self.get_connection(fail_silently).send_messages([self])</pre> <span>...</span></li></ol>
+              
+                <ol start="277" class="post-context" id="post140634596046968" style="display: none;"><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre></pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>    def attach(self, filename=None, content=None, mimetype=None):</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        """</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        Attaches a file with the given filename and content. The filename can</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre>        be omitted and the mimetype is guessed, if not provided.</pre></li><li onclick="toggle('pre140634596046968', 'post140634596046968')"><pre></pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596046968')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596046968" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>fail_silently</td>
+                    <td class="code"><pre>False</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;django.core.mail.message.EmailMessage object at 0x7fe80b318c10&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/core/mail/backends/smtp.py</code> in <code>send_messages</code>
+
+          
+            <div class="context" id="c140634596048192">
+              
+                <ol start="80" class="pre-context" id="pre140634596048192" style="display: none;"><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        """</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        Sends one or more EmailMessage objects and returns the number of email</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        messages sent.</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        """</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        if not email_messages:</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>            return</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>        with self._lock:</pre></li></ol>
+              
+              <ol start="87" class="context-line"><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>            new_conn_created = self.open()</pre> <span>...</span></li></ol>
+              
+                <ol start="88" class="post-context" id="post140634596048192" style="display: none;"><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>            if not self.connection:</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>                # We failed silently on open().</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>                # Trying to send would be pointless.</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>                return</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>            num_sent = 0</pre></li><li onclick="toggle('pre140634596048192', 'post140634596048192')"><pre>            for message in email_messages:</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596048192')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596048192" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>email_messages</td>
+                    <td class="code"><pre>[&lt;django.core.mail.message.EmailMessage object at 0x7fe80b318c10&gt;]</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;django.core.mail.backends.smtp.EmailBackend object at 0x7fe80b318050&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame django">
+          <code>/usr/local/lib/python2.7/dist-packages/django/core/mail/backends/smtp.py</code> in <code>open</code>
+
+          
+            <div class="context" id="c140634596047328">
+              
+                <ol start="41" class="pre-context" id="pre140634596047328" style="display: none;"><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>        if self.connection:</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            # Nothing to do if the connection is already open.</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            return False</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>        try:</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            # If local_hostname is not specified, socket.getfqdn() gets used.</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            # For performance, we use the cached FQDN for local_hostname.</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            self.connection = smtplib.SMTP(self.host, self.port,</pre></li></ol>
+              
+              <ol start="48" class="context-line"><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>                                           local_hostname=DNS_NAME.get_fqdn())</pre> <span>...</span></li></ol>
+              
+                <ol start="49" class="post-context" id="post140634596047328" style="display: none;"><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            if self.use_tls:</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>                self.connection.ehlo()</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>                self.connection.starttls()</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>                self.connection.ehlo()</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>            if self.username and self.password:</pre></li><li onclick="toggle('pre140634596047328', 'post140634596047328')"><pre>                self.connection.login(self.username, self.password)</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596047328')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596047328" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;django.core.mail.backends.smtp.EmailBackend object at 0x7fe80b318050&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/lib/python2.7/smtplib.py</code> in <code>__init__</code>
+
+          
+            <div class="context" id="c140634596045744">
+              
+                <ol start="249" class="pre-context" id="pre140634596045744" style="display: none;"><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        HELO/EHLO command.  Otherwise, the local hostname is found using</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        socket.getfqdn().</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre></pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        """</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        self.timeout = timeout</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        self.esmtp_features = {}</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        if host:</pre></li></ol>
+              
+              <ol start="256" class="context-line"><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>            (code, msg) = self.connect(host, port)</pre> <span>...</span></li></ol>
+              
+                <ol start="257" class="post-context" id="post140634596045744" style="display: none;"><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>            if code != 220:</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>                raise SMTPConnectError(code, msg)</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        if local_hostname is not None:</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>            self.local_hostname = local_hostname</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>        else:</pre></li><li onclick="toggle('pre140634596045744', 'post140634596045744')"><pre>            # RFC 2821 says we should use the fqdn in the EHLO/HELO verb, and</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596045744')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596045744" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>local_hostname</td>
+                    <td class="code"><pre>'vilma.hsin.hr'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>host</td>
+                    <td class="code"><pre>'localhost'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>port</td>
+                    <td class="code"><pre>25</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>timeout</td>
+                    <td class="code"><pre>&lt;object object at 0x7fe8241a20f0&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;smtplib.SMTP instance at 0x7fe80b0d7200&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/lib/python2.7/smtplib.py</code> in <code>connect</code>
+
+          
+            <div class="context" id="c140634596045600">
+              
+                <ol start="309" class="pre-context" id="pre140634596045600" style="display: none;"><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>                    port = int(port)</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>                except ValueError:</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>                    raise socket.error, "nonnumeric port"</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        if not port:</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>            port = self.default_port</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        if self.debuglevel &gt; 0:</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>            print&gt;&gt;stderr, 'connect:', (host, port)</pre></li></ol>
+              
+              <ol start="316" class="context-line"><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        self.sock = self._get_socket(host, port, self.timeout)</pre> <span>...</span></li></ol>
+              
+                <ol start="317" class="post-context" id="post140634596045600" style="display: none;"><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        (code, msg) = self.getreply()</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        if self.debuglevel &gt; 0:</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>            print&gt;&gt;stderr, "connect:", msg</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>        return (code, msg)</pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre></pre></li><li onclick="toggle('pre140634596045600', 'post140634596045600')"><pre>    def send(self, str):</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596045600')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596045600" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>host</td>
+                    <td class="code"><pre>'localhost'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>port</td>
+                    <td class="code"><pre>25</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;smtplib.SMTP instance at 0x7fe80b0d7200&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/lib/python2.7/smtplib.py</code> in <code>_get_socket</code>
+
+          
+            <div class="context" id="c140634596310768">
+              
+                <ol start="284" class="pre-context" id="pre140634596310768" style="display: none;"><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        self.debuglevel = debuglevel</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre></pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>    def _get_socket(self, host, port, timeout):</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        # This makes it simpler for SMTP_SSL to use the SMTP connect code</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        # and just alter the socket connection bit.</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        if self.debuglevel &gt; 0:</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>            print&gt;&gt;stderr, 'connect:', (host, port)</pre></li></ol>
+              
+              <ol start="291" class="context-line"><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        return socket.create_connection((host, port), timeout)</pre> <span>...</span></li></ol>
+              
+                <ol start="292" class="post-context" id="post140634596310768" style="display: none;"><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre></pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>    def connect(self, host='localhost', port=0):</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        """Connect to a host on a given port.</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre></pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        If the hostname ends with a colon (`:') followed by a number, and</pre></li><li onclick="toggle('pre140634596310768', 'post140634596310768')"><pre>        there is no port specified, that suffix will be stripped off and the</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596310768')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596310768" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>host</td>
+                    <td class="code"><pre>'localhost'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>port</td>
+                    <td class="code"><pre>25</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>timeout</td>
+                    <td class="code"><pre>&lt;object object at 0x7fe8241a20f0&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>self</td>
+                    <td class="code"><pre>&lt;smtplib.SMTP instance at 0x7fe80b0d7200&gt;</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+        <li class="frame user">
+          <code>/usr/lib/python2.7/socket.py</code> in <code>create_connection</code>
+
+          
+            <div class="context" id="c140634596308104">
+              
+                <ol start="564" class="pre-context" id="pre140634596308104" style="display: none;"><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre></pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>        except error as _:</pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>            err = _</pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>            if sock is not None:</pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>                sock.close()</pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre></pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>    if err is not None:</pre></li></ol>
+              
+              <ol start="571" class="context-line"><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>        raise err</pre> <span>...</span></li></ol>
+              
+                <ol start="572" class="post-context" id="post140634596308104" style="display: none;"><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>    else:</pre></li><li onclick="toggle('pre140634596308104', 'post140634596308104')"><pre>        raise error("getaddrinfo returns an empty list")</pre></li></ol>
+              
+            </div>
+          
+
+          
+            <div class="commands">
+                
+                    <a href="#" onclick="return varToggle(this, '140634596308104')"><span>▶</span> Local vars</a>
+                
+            </div>
+            <table class="vars" id="v140634596308104" style="display: none;">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                  <tr>
+                    <td>err</td>
+                    <td class="code"><pre>error(111, 'Connection refused')</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>af</td>
+                    <td class="code"><pre>2</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>canonname</td>
+                    <td class="code"><pre>''</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>proto</td>
+                    <td class="code"><pre>6</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>sock</td>
+                    <td class="code"><pre>&lt;socket._socketobject object at 0x7fe80afefc90&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>host</td>
+                    <td class="code"><pre>'localhost'</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>_</td>
+                    <td class="code"><pre>error(111, 'Connection refused')</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>timeout</td>
+                    <td class="code"><pre>&lt;object object at 0x7fe8241a20f0&gt;</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>res</td>
+                    <td class="code"><pre>(2, 1, 6, '', ('127.0.0.1', 25))</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>socktype</td>
+                    <td class="code"><pre>1</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>sa</td>
+                    <td class="code"><pre>('127.0.0.1', 25)</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>source_address</td>
+                    <td class="code"><pre>None</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>port</td>
+                    <td class="code"><pre>25</pre></td>
+                  </tr>
+                
+                  <tr>
+                    <td>address</td>
+                    <td class="code"><pre>('localhost', 25)</pre></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          
+        </li>
+      
+    </ul>
+  </div>
+  
+  <form action="http://dpaste.com/" name="pasteform" id="pasteform" method="post">
+
+  <div id="pastebinTraceback" class="pastebin" style="display: none;">
+    <input type="hidden" name="language" value="PythonConsole">
+    <input type="hidden" name="title" value="error at /accounts/register/">
+    <input type="hidden" name="source" value="Django Dpaste Agent">
+    <input type="hidden" name="poster" value="Django">
+    <textarea name="content" id="traceback_area" cols="140" rows="25">Environment:
+
+
+Request Method: POST
+Request URL: http://dora.hsin.hr/accounts/register/
+
+Django Version: 1.6.11
+Python Version: 2.7.9
+Installed Applications:
+('django.contrib.admin',
+ 'django.contrib.auth',
+ 'django.contrib.contenttypes',
+ 'django.contrib.sessions',
+ 'django.contrib.messages',
+ 'django.contrib.staticfiles',
+ 'django.contrib.sites',
+ 'django_evolution',
+ 'registration',
+ 'django_comments',
+ 'zadaci',
+ 'misc',
+ 'tagging',
+ 'ordered_listview',
+ 'dajaxice',
+ 'tagging_autocomplete',
+ 'forum')
+Installed Middleware:
+('django.contrib.sessions.middleware.SessionMiddleware',
+ 'django.middleware.common.CommonMiddleware',
+ 'django.middleware.csrf.CsrfViewMiddleware',
+ 'django.contrib.auth.middleware.AuthenticationMiddleware',
+ 'django.contrib.messages.middleware.MessageMiddleware',
+ 'django.middleware.clickjacking.XFrameOptionsMiddleware')
+
+
+Traceback:
+File "/usr/local/lib/python2.7/dist-packages/django/core/handlers/base.py" in get_response
+  112.                     response = wrapped_callback(request, *callback_args, **callback_kwargs)
+File "/usr/local/lib/python2.7/dist-packages/django/views/generic/base.py" in view
+  69.             return self.dispatch(request, *args, **kwargs)
+File "/usr/local/lib/python2.7/dist-packages/registration/views.py" in dispatch
+  79.         return super(RegistrationView, self).dispatch(request, *args, **kwargs)
+File "/usr/local/lib/python2.7/dist-packages/django/views/generic/base.py" in dispatch
+  87.         return handler(request, *args, **kwargs)
+File "/usr/local/lib/python2.7/dist-packages/registration/views.py" in post
+  35.             return self.form_valid(request, form)
+File "/usr/local/lib/python2.7/dist-packages/registration/views.py" in form_valid
+  82.         new_user = self.register(request, **form.cleaned_data)
+File "/usr/local/lib/python2.7/dist-packages/registration/backends/default/views.py" in register
+  80.                                                                     password, site)
+File "/usr/local/lib/python2.7/dist-packages/django/db/transaction.py" in inner
+  431.                 return func(*args, **kwargs)
+File "/usr/local/lib/python2.7/dist-packages/registration/models.py" in create_inactive_user
+  91.             registration_profile.send_activation_email(site)
+File "/usr/local/lib/python2.7/dist-packages/registration/models.py" in send_activation_email
+  270.         self.user.email_user(subject, message, settings.DEFAULT_FROM_EMAIL)
+File "/usr/local/lib/python2.7/dist-packages/django/contrib/auth/models.py" in email_user
+  413.         send_mail(subject, message, from_email, [self.email])
+File "/usr/local/lib/python2.7/dist-packages/django/core/mail/__init__.py" in send_mail
+  50.                         connection=connection).send()
+File "/usr/local/lib/python2.7/dist-packages/django/core/mail/message.py" in send
+  276.         return self.get_connection(fail_silently).send_messages([self])
+File "/usr/local/lib/python2.7/dist-packages/django/core/mail/backends/smtp.py" in send_messages
+  87.             new_conn_created = self.open()
+File "/usr/local/lib/python2.7/dist-packages/django/core/mail/backends/smtp.py" in open
+  48.                                            local_hostname=DNS_NAME.get_fqdn())
+File "/usr/lib/python2.7/smtplib.py" in __init__
+  256.             (code, msg) = self.connect(host, port)
+File "/usr/lib/python2.7/smtplib.py" in connect
+  316.         self.sock = self._get_socket(host, port, self.timeout)
+File "/usr/lib/python2.7/smtplib.py" in _get_socket
+  291.         return socket.create_connection((host, port), timeout)
+File "/usr/lib/python2.7/socket.py" in create_connection
+  571.         raise err
+
+Exception Type: error at /accounts/register/
+Exception Value: [Errno 111] Connection refused
+</textarea>
+  <br><br>
+  <input type="submit" value="Share this traceback on a public Web site">
+  </div>
+</form>
+</div>
+
+
+
+<div id="requestinfo">
+  <h2>Request information</h2>
+
+
+  <h3 id="get-info">GET</h3>
+  
+    <p>No GET data</p>
+  
+
+  <h3 id="post-info">POST</h3>
+  
+    <table class="req">
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>username</td>
+            <td class="code"><pre>u'inkrettest1'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>password1</td>
+            <td class="code"><pre>u'helloworld'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>csrfmiddlewaretoken</td>
+            <td class="code"><pre>u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>email</td>
+            <td class="code"><pre>u'leonard.inkret@gmail.com'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>password2</td>
+            <td class="code"><pre>u'helloworld'</pre></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  
+  <h3 id="files-info">FILES</h3>
+  
+    <p>No FILES data</p>
+  
+
+
+  <h3 id="cookie-info">COOKIES</h3>
+  
+    <table class="req">
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>csrftoken</td>
+            <td class="code"><pre>'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>_ga</td>
+            <td class="code"><pre>'GA1.2.1907668700.1787859458'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>_gid</td>
+            <td class="code"><pre>'GA1.2.550944928.1788190838'</pre></td>
+          </tr>
+        
+          <tr>
+            <td>_gat</td>
+            <td class="code"><pre>'1'</pre></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  
+
+  <h3 id="meta-info">META</h3>
+  <table class="req">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>mod_wsgi.listener_port</td>
+          <td class="code"><pre>'80'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_PRIORITY</td>
+          <td class="code"><pre>'u=0, i'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_REFERER</td>
+          <td class="code"><pre>'https://dora.hsin.hr/accounts/register/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.listener_host</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CONTEXT_DOCUMENT_ROOT</td>
+          <td class="code"><pre>'/home/satja/dora'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_SOFTWARE</td>
+          <td class="code"><pre>'Apache/2.4.10 (Debian)'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SCRIPT_NAME</td>
+          <td class="code"><pre>u''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.enable_sendfile</td>
+          <td class="code"><pre>'0'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.handler_script</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_SIGNATURE</td>
+          <td class="code"><pre>'&lt;address&gt;Apache/2.4.10 (Debian) Server at dora.hsin.hr Port 80&lt;/address&gt;\n'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_X_FORWARDED_PORT</td>
+          <td class="code"><pre>'443'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_X_FORWARDED_HTTPS</td>
+          <td class="code"><pre>'on'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PATH_INFO</td>
+          <td class="code"><pre>u'/accounts/register/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_ORIGIN</td>
+          <td class="code"><pre>'https://dora.hsin.hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_PROTOCOL</td>
+          <td class="code"><pre>'HTTP/1.0'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>QUERY_STRING</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.run_once</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_X_REAL_IP</td>
+          <td class="code"><pre>'195.29.28.159'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CONTENT_LENGTH</td>
+          <td class="code"><pre>'148'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_USER_AGENT</td>
+          <td class="code"><pre>'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_CONNECTION</td>
+          <td class="code"><pre>'close'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_COOKIE</td>
+          <td class="code"><pre>'csrftoken=tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L; _ga=GA1.2.1907668700.1787859458; _gid=GA1.2.550944928.1788190838; _gat=1'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_NAME</td>
+          <td class="code"><pre>'dora.hsin.hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>REMOTE_ADDR</td>
+          <td class="code"><pre>'172.24.0.10'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.request_handler</td>
+          <td class="code"><pre>'wsgi-script'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>apache.version</td>
+          <td class="code"><pre>(2, 4, 10)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.url_scheme</td>
+          <td class="code"><pre>'http'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PATH_TRANSLATED</td>
+          <td class="code"><pre>'/home/satja/dora/handler.wsgi/accounts/register/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_PORT</td>
+          <td class="code"><pre>'80'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.script_start</td>
+          <td class="code"><pre>'1788190863407281'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.multiprocess</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.input_chunked</td>
+          <td class="code"><pre>'0'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_ADDR</td>
+          <td class="code"><pre>'172.20.0.140'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DOCUMENT_ROOT</td>
+          <td class="code"><pre>'/home/satja/dora'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.process_group</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_X_FORWARDED_PROTO</td>
+          <td class="code"><pre>'https'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SCRIPT_FILENAME</td>
+          <td class="code"><pre>'/home/satja/dora/handler.wsgi'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_ADMIN</td>
+          <td class="code"><pre>'webmaster@hsin.hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_SEC_FETCH_MODE</td>
+          <td class="code"><pre>'navigate'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.input</td>
+          <td class="code"><pre>&lt;mod_wsgi.Input object at 0x7fe80b1c50b0&gt;</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_HOST</td>
+          <td class="code"><pre>'dora.hsin.hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CONTEXT_PREFIX</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.callable_object</td>
+          <td class="code"><pre>'application'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.multithread</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_SEC_FETCH_SITE</td>
+          <td class="code"><pre>'same-origin'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_UPGRADE_INSECURE_REQUESTS</td>
+          <td class="code"><pre>'1'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>REQUEST_URI</td>
+          <td class="code"><pre>'/accounts/register/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_ACCEPT</td>
+          <td class="code"><pre>'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.file_wrapper</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.version</td>
+          <td class="code"><pre>(1, 0)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>GATEWAY_INTERFACE</td>
+          <td class="code"><pre>'CGI/1.1'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_X_FORWARDED_FOR</td>
+          <td class="code"><pre>'195.29.28.159'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>wsgi.errors</td>
+          <td class="code"><pre>&lt;mod_wsgi.Log object at 0x7fe80b1b8660&gt;</pre></td>
+        </tr>
+      
+        <tr>
+          <td>REMOTE_PORT</td>
+          <td class="code"><pre>'39314'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_ACCEPT_LANGUAGE</td>
+          <td class="code"><pre>'en-US,en;q=0.9'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>REQUEST_SCHEME</td>
+          <td class="code"><pre>'http'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.version</td>
+          <td class="code"><pre>(4, 3, 0)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_SEC_FETCH_DEST</td>
+          <td class="code"><pre>'document'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>REQUEST_METHOD</td>
+          <td class="code"><pre>'POST'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_SEC_FETCH_USER</td>
+          <td class="code"><pre>'?1'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CONTENT_TYPE</td>
+          <td class="code"><pre>'application/x-www-form-urlencoded'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.application_group</td>
+          <td class="code"><pre>'dora.hsin.hr|'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.script_reloading</td>
+          <td class="code"><pre>'1'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>mod_wsgi.request_start</td>
+          <td class="code"><pre>'1788190863407110'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE</td>
+          <td class="code"><pre>u'tdeKfIgyCG0hgQSVP00ePvocmqfUOt4L'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>HTTP_ACCEPT_ENCODING</td>
+          <td class="code"><pre>'gzip, deflate, br, zstd'</pre></td>
+        </tr>
+      
+    </tbody>
+  </table>
+
+
+  <h3 id="settings-info">Settings</h3>
+  <h4>Using settings module <code>settings</code></h4>
+  <table class="req">
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>USE_L10N</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>USE_THOUSAND_SEPARATOR</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE_SECURE</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LANGUAGE_CODE</td>
+          <td class="code"><pre>'hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ROOT_URLCONF</td>
+          <td class="code"><pre>'urls'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MANAGERS</td>
+          <td class="code"><pre>(('Adrian Satja Kurdija', 'askurdija@gmail.com'),)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>BASE_DIR</td>
+          <td class="code"><pre>'/home/satja/dora'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ACCOUNT_ACTIVATION_DAYS</td>
+          <td class="code"><pre>7</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_SERIALIZER</td>
+          <td class="code"><pre>'django.contrib.sessions.serializers.JSONSerializer'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>STATIC_ROOT</td>
+          <td class="code"><pre>'/home/satja/dora/static/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ALLOWED_HOSTS</td>
+          <td class="code"><pre>['dora.hsin.hr']</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MESSAGE_STORAGE</td>
+          <td class="code"><pre>'django.contrib.messages.storage.fallback.FallbackStorage'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_SUBJECT_PREFIX</td>
+          <td class="code"><pre>'[Django] '</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FILE_UPLOAD_PERMISSIONS</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>STATICFILES_FINDERS</td>
+          <td class="code"><pre>('django.contrib.staticfiles.finders.FileSystemFinder',
+ 'django.contrib.staticfiles.finders.AppDirectoriesFinder',
+ 'dajaxice.finders.DajaxiceFinder')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_CACHE_ALIAS</td>
+          <td class="code"><pre>'default'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_DOMAIN</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_NAME</td>
+          <td class="code"><pre>'sessionid'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ADMIN_FOR</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TIME_INPUT_FORMATS</td>
+          <td class="code"><pre>('%H:%M:%S', '%H:%M:%S.%f', '%H:%M')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATABASES</td>
+          <td class="code"><pre>{'default': {'ATOMIC_REQUESTS': False,
+             'AUTOCOMMIT': True,
+             'CONN_MAX_AGE': 0,
+             'ENGINE': 'django.db.backends.mysql',
+             'HOST': 'database',
+             'NAME': 'dora',
+             'OPTIONS': {},
+             'PASSWORD': u'********************',
+             'PORT': '',
+             'TEST_CHARSET': None,
+             'TEST_COLLATION': None,
+             'TEST_MIRROR': None,
+             'TEST_NAME': None,
+             'TIME_ZONE': 'UTC',
+             'USER': 'dora'}}</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SERVER_EMAIL</td>
+          <td class="code"><pre>'root@localhost'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FILE_UPLOAD_HANDLERS</td>
+          <td class="code"><pre>('django.core.files.uploadhandler.MemoryFileUploadHandler',
+ 'django.core.files.uploadhandler.TemporaryFileUploadHandler')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_CONTENT_TYPE</td>
+          <td class="code"><pre>'text/html'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>APPEND_SLASH</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FIRST_DAY_OF_WEEK</td>
+          <td class="code"><pre>0</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATABASE_ROUTERS</td>
+          <td class="code"><pre>[]</pre></td>
+        </tr>
+      
+        <tr>
+          <td>YEAR_MONTH_FORMAT</td>
+          <td class="code"><pre>'F Y'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>STATICFILES_STORAGE</td>
+          <td class="code"><pre>'django.contrib.staticfiles.storage.StaticFilesStorage'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CACHES</td>
+          <td class="code"><pre>{'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_PATH</td>
+          <td class="code"><pre>'/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MIDDLEWARE_CLASSES</td>
+          <td class="code"><pre>('django.contrib.sessions.middleware.SessionMiddleware',
+ 'django.middleware.common.CommonMiddleware',
+ 'django.middleware.csrf.CsrfViewMiddleware',
+ 'django.contrib.auth.middleware.AuthenticationMiddleware',
+ 'django.contrib.messages.middleware.MessageMiddleware',
+ 'django.middleware.clickjacking.XFrameOptionsMiddleware')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>USE_I18N</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>THOUSAND_SEPARATOR</td>
+          <td class="code"><pre>','</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SECRET_KEY</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LANGUAGE_COOKIE_NAME</td>
+          <td class="code"><pre>'django_language'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_INDEX_TABLESPACE</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TRANSACTIONS_MANAGED</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOGGING_CONFIG</td>
+          <td class="code"><pre>'django.utils.log.dictConfig'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SIGNING_BACKEND</td>
+          <td class="code"><pre>'django.core.signing.TimestampSigner'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SEND_BROKEN_LINK_EMAILS</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEMPLATE_LOADERS</td>
+          <td class="code"><pre>('django.template.loaders.filesystem.Loader',
+ 'django.template.loaders.app_directories.Loader',
+ 'django.template.loaders.eggs.Loader')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>WSGI_APPLICATION</td>
+          <td class="code"><pre>'wsgi.application'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEMPLATE_DEBUG</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>X_FRAME_OPTIONS</td>
+          <td class="code"><pre>'SAMEORIGIN'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE_NAME</td>
+          <td class="code"><pre>'csrftoken'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FORCE_SCRIPT_NAME</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>USE_X_FORWARDED_HOST</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_CHARSET</td>
+          <td class="code"><pre>'utf-8'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_SECURE</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE_DOMAIN</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FILE_CHARSET</td>
+          <td class="code"><pre>'utf-8'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEBUG</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_FILE_PATH</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_FILE_STORAGE</td>
+          <td class="code"><pre>'django.core.files.storage.FileSystemStorage'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>INSTALLED_APPS</td>
+          <td class="code"><pre>('django.contrib.admin',
+ 'django.contrib.auth',
+ 'django.contrib.contenttypes',
+ 'django.contrib.sessions',
+ 'django.contrib.messages',
+ 'django.contrib.staticfiles',
+ 'django.contrib.sites',
+ 'django_evolution',
+ 'registration',
+ 'django_comments',
+ 'zadaci',
+ 'misc',
+ 'tagging',
+ 'ordered_listview',
+ 'dajaxice',
+ 'tagging_autocomplete',
+ 'forum')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LANGUAGES</td>
+          <td class="code"><pre>(('af', 'Afrikaans'),
+ ('ar', 'Arabic'),
+ ('az', 'Azerbaijani'),
+ ('bg', 'Bulgarian'),
+ ('be', 'Belarusian'),
+ ('bn', 'Bengali'),
+ ('br', 'Breton'),
+ ('bs', 'Bosnian'),
+ ('ca', 'Catalan'),
+ ('cs', 'Czech'),
+ ('cy', 'Welsh'),
+ ('da', 'Danish'),
+ ('de', 'German'),
+ ('el', 'Greek'),
+ ('en', 'English'),
+ ('en-gb', 'British English'),
+ ('eo', 'Esperanto'),
+ ('es', 'Spanish'),
+ ('es-ar', 'Argentinian Spanish'),
+ ('es-mx', 'Mexican Spanish'),
+ ('es-ni', 'Nicaraguan Spanish'),
+ ('es-ve', 'Venezuelan Spanish'),
+ ('et', 'Estonian'),
+ ('eu', 'Basque'),
+ ('fa', 'Persian'),
+ ('fi', 'Finnish'),
+ ('fr', 'French'),
+ ('fy-nl', 'Frisian'),
+ ('ga', 'Irish'),
+ ('gl', 'Galician'),
+ ('he', 'Hebrew'),
+ ('hi', 'Hindi'),
+ ('hr', 'Croatian'),
+ ('hu', 'Hungarian'),
+ ('ia', 'Interlingua'),
+ ('id', 'Indonesian'),
+ ('is', 'Icelandic'),
+ ('it', 'Italian'),
+ ('ja', 'Japanese'),
+ ('ka', 'Georgian'),
+ ('kk', 'Kazakh'),
+ ('km', 'Khmer'),
+ ('kn', 'Kannada'),
+ ('ko', 'Korean'),
+ ('lb', 'Luxembourgish'),
+ ('lt', 'Lithuanian'),
+ ('lv', 'Latvian'),
+ ('mk', 'Macedonian'),
+ ('ml', 'Malayalam'),
+ ('mn', 'Mongolian'),
+ ('my', 'Burmese'),
+ ('nb', 'Norwegian Bokmal'),
+ ('ne', 'Nepali'),
+ ('nl', 'Dutch'),
+ ('nn', 'Norwegian Nynorsk'),
+ ('os', 'Ossetic'),
+ ('pa', 'Punjabi'),
+ ('pl', 'Polish'),
+ ('pt', 'Portuguese'),
+ ('pt-br', 'Brazilian Portuguese'),
+ ('ro', 'Romanian'),
+ ('ru', 'Russian'),
+ ('sk', 'Slovak'),
+ ('sl', 'Slovenian'),
+ ('sq', 'Albanian'),
+ ('sr', 'Serbian'),
+ ('sr-latn', 'Serbian Latin'),
+ ('sv', 'Swedish'),
+ ('sw', 'Swahili'),
+ ('ta', 'Tamil'),
+ ('te', 'Telugu'),
+ ('th', 'Thai'),
+ ('tr', 'Turkish'),
+ ('tt', 'Tatar'),
+ ('udm', 'Udmurt'),
+ ('uk', 'Ukrainian'),
+ ('ur', 'Urdu'),
+ ('vi', 'Vietnamese'),
+ ('zh-cn', 'Simplified Chinese'),
+ ('zh-tw', 'Traditional Chinese'))</pre></td>
+        </tr>
+      
+        <tr>
+          <td>COMMENTS_ALLOW_PROFANITIES</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>STATICFILES_DIRS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PREPEND_WWW</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SECURE_PROXY_SSL_HEADER</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_HTTPONLY</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEBUG_PROPAGATE_EXCEPTIONS</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MONTH_DAY_FORMAT</td>
+          <td class="code"><pre>'F j'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOGIN_URL</td>
+          <td class="code"><pre>'/accounts/register'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_EXPIRE_AT_BROWSER_CLOSE</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TIME_FORMAT</td>
+          <td class="code"><pre>'P'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>AUTH_USER_MODEL</td>
+          <td class="code"><pre>'auth.User'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATE_INPUT_FORMATS</td>
+          <td class="code"><pre>('%Y-%m-%d',
+ '%m/%d/%Y',
+ '%m/%d/%y',
+ '%b %d %Y',
+ '%b %d, %Y',
+ '%d %b %Y',
+ '%d %b, %Y',
+ '%B %d %Y',
+ '%B %d, %Y',
+ '%d %B %Y',
+ '%d %B, %Y')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>AUTHENTICATION_BACKENDS</td>
+          <td class="code"><pre>('django.contrib.auth.backends.ModelBackend',)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_HOST_PASSWORD</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PASSWORD_RESET_TIMEOUT_DAYS</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CACHE_MIDDLEWARE_ALIAS</td>
+          <td class="code"><pre>'default'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_SAVE_EVERY_REQUEST</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>NUMBER_GROUPING</td>
+          <td class="code"><pre>0</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_ENGINE</td>
+          <td class="code"><pre>'django.contrib.sessions.backends.db'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_FAILURE_VIEW</td>
+          <td class="code"><pre>'django.views.csrf.csrf_failure'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE_PATH</td>
+          <td class="code"><pre>'/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOGIN_REDIRECT_URL</td>
+          <td class="code"><pre>'/accounts/profile/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DECIMAL_SEPARATOR</td>
+          <td class="code"><pre>'.'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>IGNORABLE_404_URLS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOCALE_PATHS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEMPLATE_STRING_IF_INVALID</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOGOUT_URL</td>
+          <td class="code"><pre>'/accounts/logout/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_USE_TLS</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FIXTURE_DIRS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_HOST</td>
+          <td class="code"><pre>'localhost'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATE_FORMAT</td>
+          <td class="code"><pre>'N j, Y'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MEDIA_ROOT</td>
+          <td class="code"><pre>'/home/satja/dora/media/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_EXCEPTION_REPORTER_FILTER</td>
+          <td class="code"><pre>'django.views.debug.SafeExceptionReporterFilter'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ADMINS</td>
+          <td class="code"><pre>(('Adrian Satja Kurdija', 'askurdija@gmail.com'),)</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FORMAT_MODULE_PATH</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_FROM_EMAIL</td>
+          <td class="code"><pre>'dora@hsin.hr'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>MEDIA_URL</td>
+          <td class="code"><pre>'/media/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATETIME_FORMAT</td>
+          <td class="code"><pre>'N j, Y, P'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEMPLATE_DIRS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SITE_ID</td>
+          <td class="code"><pre>1</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DISALLOWED_USER_AGENTS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ALLOWED_INCLUDE_ROOTS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LOGGING</td>
+          <td class="code"><pre>{}</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SHORT_DATE_FORMAT</td>
+          <td class="code"><pre>'m/d/Y'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEST_RUNNER</td>
+          <td class="code"><pre>'django.test.runner.DiscoverRunner'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CACHE_MIDDLEWARE_KEY_PREFIX</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TIME_ZONE</td>
+          <td class="code"><pre>'Europe/Zagreb'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FILE_UPLOAD_MAX_MEMORY_SIZE</td>
+          <td class="code"><pre>2621440</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_BACKEND</td>
+          <td class="code"><pre>'django.core.mail.backends.smtp.EmailBackend'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DEFAULT_TABLESPACE</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>TEMPLATE_CONTEXT_PROCESSORS</td>
+          <td class="code"><pre>('django.contrib.auth.context_processors.auth',
+ 'django.core.context_processors.debug',
+ 'django.core.context_processors.i18n',
+ 'django.core.context_processors.media',
+ 'django.core.context_processors.static',
+ 'django.core.context_processors.request',
+ 'django.contrib.messages.context_processors.messages')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SESSION_COOKIE_AGE</td>
+          <td class="code"><pre>1209600</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SETTINGS_MODULE</td>
+          <td class="code"><pre>'settings'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>USE_ETAGS</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>LANGUAGES_BIDI</td>
+          <td class="code"><pre>('he', 'ar', 'fa', 'ur')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FILE_UPLOAD_TEMP_DIR</td>
+          <td class="code"><pre>None</pre></td>
+        </tr>
+      
+        <tr>
+          <td>INTERNAL_IPS</td>
+          <td class="code"><pre>()</pre></td>
+        </tr>
+      
+        <tr>
+          <td>STATIC_URL</td>
+          <td class="code"><pre>'/static/'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_PORT</td>
+          <td class="code"><pre>25</pre></td>
+        </tr>
+      
+        <tr>
+          <td>USE_TZ</td>
+          <td class="code"><pre>True</pre></td>
+        </tr>
+      
+        <tr>
+          <td>SHORT_DATETIME_FORMAT</td>
+          <td class="code"><pre>'m/d/Y P'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PASSWORD_HASHERS</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>ABSOLUTE_URL_OVERRIDES</td>
+          <td class="code"><pre>{}</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CACHE_MIDDLEWARE_SECONDS</td>
+          <td class="code"><pre>600</pre></td>
+        </tr>
+      
+        <tr>
+          <td>CSRF_COOKIE_HTTPONLY</td>
+          <td class="code"><pre>False</pre></td>
+        </tr>
+      
+        <tr>
+          <td>DATETIME_INPUT_FORMATS</td>
+          <td class="code"><pre>('%Y-%m-%d %H:%M:%S',
+ '%Y-%m-%d %H:%M:%S.%f',
+ '%Y-%m-%d %H:%M',
+ '%Y-%m-%d',
+ '%m/%d/%Y %H:%M:%S',
+ '%m/%d/%Y %H:%M:%S.%f',
+ '%m/%d/%Y %H:%M',
+ '%m/%d/%Y',
+ '%m/%d/%y %H:%M:%S',
+ '%m/%d/%y %H:%M:%S.%f',
+ '%m/%d/%y %H:%M',
+ '%m/%d/%y')</pre></td>
+        </tr>
+      
+        <tr>
+          <td>FORUM_BASE</td>
+          <td class="code"><pre>'/forum'</pre></td>
+        </tr>
+      
+        <tr>
+          <td>EMAIL_HOST_USER</td>
+          <td class="code"><pre>''</pre></td>
+        </tr>
+      
+        <tr>
+          <td>PROFANITIES_LIST</td>
+          <td class="code"><pre>u'********************'</pre></td>
+        </tr>
+      
+    </tbody>
+  </table>
+
+</div>
+
+  <div id="explanation">
+    <p>
+      You're seeing this error because you have <code>DEBUG = True</code> in your
+      Django settings file. Change that to <code>False</code>, and Django will
+      display a standard 500 page.
+    </p>
+  </div>
+
+
+
+</body></html>
